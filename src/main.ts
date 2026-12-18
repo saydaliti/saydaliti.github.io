@@ -5,7 +5,7 @@ import { callOwner, setUnlinkedHandler } from "./api";
 import { APP_VERSION, REFRESH_MS } from "./config";
 import { pairCodeFromHash } from "./pairing";
 import { clearSession, loadSession } from "./store";
-import { clear, confirmAction, errorText, h, toast } from "./ui";
+import { brandBlock, clear, confirmAction, errorText, h, toast } from "./ui";
 import { claimCode, renderPair } from "./views/pair";
 import { renderDashboard } from "./views/dashboard";
 import { renderStock } from "./views/stock";
@@ -25,7 +25,7 @@ function showPair(presetCode?: string | null, error?: string | null): void {
   stopRefresh();
   clear(app);
   const body = h("main", {});
-  app.append(h("header", { class: "top" }, h("span", { class: "brand" }, "صيدليتي — صاحب الصيدلية")), body);
+  app.append(h("header", { class: "top" }, brandBlock("صيدليتي", "صاحب الصيدلية")), body);
   renderPair(body, { onLinked: showApp, presetCode, error });
 }
 
@@ -35,7 +35,7 @@ async function refreshBranches(body: HTMLElement, stamp: HTMLElement): Promise<v
   stamp.textContent = "بيتحدث…";
   try {
     const ok = await renderDashboard(body);
-    stamp.textContent = ok ? `اتحدث ${new Date().toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit" })}` : "";
+    stamp.textContent = ok ? `اتحدث ${new Date().toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit" })}` : "مفيش تحديث";
   } finally {
     loading = false;
   }
@@ -46,13 +46,13 @@ function showApp(): void {
   if (!session) return showPair();
   stopRefresh();
   clear(app);
-  const stamp = h("span", { class: "small muted" });
+  const stamp = h("small", { class: "stamp" }, session.label || "للقراءة بس");
   const body = h("main", {});
   const tabLink = (id: Tab, label: string) =>
     h("a", { href: `#${id}`, class: tab === id ? "active" : "", onclick: (e: Event) => { e.preventDefault(); tab = id; showApp(); } }, label);
   const refreshBtn = h("button", { class: "btn small", onclick: () => void refreshBranches(body, stamp) }, "تحديث");
   app.append(
-    h("header", { class: "top" }, h("span", { class: "brand" }, session.pharmacyName || "صيدليتي"), tab === "branches" ? h("div", { class: "row" }, stamp, refreshBtn) : null),
+    h("header", { class: "top" }, brandBlock(session.pharmacyName || "صيدليتي", stamp), tab === "branches" ? refreshBtn : null),
     h("nav", { class: "tabs" }, tabLink("branches", "الفروع"), tabLink("stock", "أرصدة الأصناف")),
     body,
     h(
@@ -93,7 +93,7 @@ async function start(): Promise<void> {
   if (code) {
     if (loadSession() && !(await confirmAction("ربط بصيدلية تانية؟", "الموبايل ده مربوط بالفعل. تربطه بالكود الجديد بدل الربط الحالي؟", "ربط بالكود الجديد"))) return showApp();
     clear(app);
-    app.append(h("div", { class: "card narrow" }, h("p", {}, "بيربط الموبايل بالصيدلية…")));
+    app.append(h("header", { class: "top" }, brandBlock("صيدليتي", "صاحب الصيدلية")), h("main", {}, h("div", { class: "card narrow" }, h("p", {}, "بيربط الموبايل بالصيدلية…"))));
     try {
       await claimCode(code, "موبايلي");
       toast("الموبايل اتربط بالصيدلية ✓", "ok");

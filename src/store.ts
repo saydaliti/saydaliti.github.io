@@ -1,5 +1,5 @@
 // صيدليتي — برنامج صاحب الصيدلية: what the phone keeps. Only the token (read-only, revocable from the pharmacy
-// program) and the names to show. This origin (saydaliti.github.io) holds this app only.
+// program) and the names to show. This origin (owner.saydaliti.site) holds this app only.
 const KEY = "saydaliti_owner_v1";
 
 export interface OwnerSession {

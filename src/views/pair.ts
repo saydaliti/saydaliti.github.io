@@ -31,6 +31,13 @@ export function renderPair(root: HTMLElement, opts: { onLinked: () => void; pres
   const err = h("p", { class: "error" }, opts.error ?? "");
   const btn = h("button", { class: "btn primary big", type: "submit" }, "ربط الموبايل");
 
+  const hero = h(
+    "div",
+    { class: "hero" },
+    h("img", { src: "./logo-hero.png", alt: "صيدليتي", width: 132, height: 132, decoding: "async" }),
+    h("h1", {}, "ربط الموبايل بالصيدلية"),
+    h("p", {}, "وجّه كاميرا الموبايل على الـ QR اللي في برنامج الصيدلية")
+  );
   const form = h(
     "form",
     {
@@ -56,7 +63,7 @@ export function renderPair(root: HTMLElement, opts: { onLinked: () => void; pres
         }
       },
     },
-    h("h2", {}, "ربط الموبايل بالصيدلية"),
+    h("h2", {}, "أو اربطه بالكود"),
     h(
       "ol",
       { class: "steps" },
@@ -70,6 +77,6 @@ export function renderPair(root: HTMLElement, opts: { onLinked: () => void; pres
     btn,
     h("p", { class: "muted small" }, "الموبايل بيشوف بس — مبيبيعش ولا بيعدّل أي حاجة. ومدير الصيدلية يقدر يلغي ربطه في أي وقت.")
   );
-  root.append(form);
+  root.append(hero, form);
   if (!opts.presetCode) codeInput.focus();
 }

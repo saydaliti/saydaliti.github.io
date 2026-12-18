@@ -15,8 +15,8 @@ import { clear, errorText, fmtNum, h } from "../ui";
 
 const money = formatMoneyAr;
 
-function stat(label: string, value: string, hint?: string, tone?: "warn" | "bad"): HTMLElement {
-  return h("div", { class: `stat ${tone ?? ""}` }, h("span", { class: "small" }, label), h("b", {}, value), hint ? h("small", { class: "muted" }, hint) : null);
+function stat(label: string, value: string, hint?: string, tone?: "warn" | "bad" | "hl"): HTMLElement {
+  return h("div", { class: `stat ${tone ?? ""}` }, h("span", {}, label), h("b", {}, value), hint ? h("small", {}, hint) : null);
 }
 
 function mini(label: string, value: string): HTMLElement {
@@ -112,7 +112,7 @@ export async function renderDashboard(root: HTMLElement): Promise<boolean> {
     h(
       "div",
       { class: "stats" },
-      stat("مبيعات النهارده (صافي)", money(t.net), `${fmtNum(t.count)} فاتورة — ${fmtNum(t.reporting)} من ${fmtNum(ov.branches.length)} فرع بلّغوا`),
+      stat("مبيعات النهارده (صافي)", money(t.net), `${fmtNum(t.count)} فاتورة — ${fmtNum(t.reporting)} من ${fmtNum(ov.branches.length)} فرع بلّغوا`, "hl"),
       stat("شيفتات مفتوحة", fmtNum(t.openShifts), `فرق الخزنة: ${money(t.cashDifference)}`, Math.abs(t.cashDifference) >= 1 ? "warn" : undefined),
       stat("أصناف ناقصة", fmtNum(t.lowCount), "في كل الفروع", t.lowCount ? "warn" : undefined),
       stat("صلاحية خلال 30 يوم", money(t.expiring30), "بسعر الشراء", t.expiring30 ? "bad" : undefined)
