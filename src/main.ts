@@ -58,7 +58,6 @@ function showApp(): void {
     h(
       "footer",
       { class: "small muted" },
-      h("div", {}, `${session.label || "الموبايل ده"} — للقراءة بس`),
       h("button", { class: "btn ghost small", onclick: () => void logout() }, "إلغاء ربط الموبايل ده"),
       h("div", {}, `v${APP_VERSION}`)
     )

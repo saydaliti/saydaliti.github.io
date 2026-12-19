@@ -89,8 +89,7 @@ export function renderStock(root: HTMLElement): void {
       },
     },
     h("h2", {}, "أرصدة الفروع"),
-    h("div", { class: "row nowrap" }, input, btn),
-    h("p", { class: "muted small" }, "الأرصدة بتتحدث مع المزامنة السحابية لكل فرع.")
+    h("div", { class: "row nowrap" }, input, btn)
   );
   root.append(form, out);
   input.focus();

@@ -35,8 +35,7 @@ export function renderPair(root: HTMLElement, opts: { onLinked: () => void; pres
     "div",
     { class: "hero" },
     h("img", { src: "./logo-hero.png", alt: "صيدليتي", width: 132, height: 132, decoding: "async" }),
-    h("h1", {}, "ربط الموبايل بالصيدلية"),
-    h("p", {}, "وجّه كاميرا الموبايل على الـ QR اللي في برنامج الصيدلية")
+    h("h1", {}, "ربط الموبايل بالصيدلية")
   );
   const form = h(
     "form",
@@ -46,7 +45,7 @@ export function renderPair(root: HTMLElement, opts: { onLinked: () => void; pres
         e.preventDefault();
         const code = normalizePairCode(codeInput.value);
         if (!code) {
-          err.textContent = "الكود لازم يكون 12 حرف/رقم زي اللي ظاهر على شاشة برنامج الصيدلية.";
+          err.textContent = "الكود لازم يكون 12 حرف/رقم.";
           return;
         }
         btn.disabled = true;
@@ -63,19 +62,11 @@ export function renderPair(root: HTMLElement, opts: { onLinked: () => void; pres
         }
       },
     },
-    h("h2", {}, "أو اربطه بالكود"),
-    h(
-      "ol",
-      { class: "steps" },
-      h("li", {}, "في برنامج الصيدلية على الكمبيوتر: الإعدادات ← الأجهزة ← «موبايل صاحب الصيدلية» ← «ربط موبايل جديد»."),
-      h("li", {}, "وجّه كاميرا الموبايل على الـ QR — هيفتح هنا ويتربط لوحده."),
-      h("li", {}, "أو اكتب الكود اللي تحت الـ QR هنا.")
-    ),
+    h("p", { class: "steps" }, "الكود من برنامج الصيدلية: الإعدادات ← الأجهزة ← ربط موبايل جديد"),
     h("label", { class: "field", for: "pair-code" }, h("span", { class: "label" }, "كود الربط"), codeInput),
-    h("label", { class: "field", for: "pair-label" }, h("span", { class: "label" }, "اسم الموبايل (هيظهر في البرنامج)"), labelInput),
+    h("label", { class: "field", for: "pair-label" }, h("span", { class: "label" }, "اسم الموبايل"), labelInput),
     err,
-    btn,
-    h("p", { class: "muted small" }, "الموبايل بيشوف بس — مبيبيعش ولا بيعدّل أي حاجة. ومدير الصيدلية يقدر يلغي ربطه في أي وقت.")
+    btn
   );
   root.append(hero, form);
   if (!opts.presetCode) codeInput.focus();
