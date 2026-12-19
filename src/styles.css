@@ -40,3 +40,10 @@ footer { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 [hidden] {
   display: none !important;
 }
+
+/* «↻» إعادة تحميل: a square icon button */
+.reload {
+  min-width: 34px;
+  font-size: 1.05rem;
+  line-height: 1;
+}
