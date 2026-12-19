@@ -35,3 +35,8 @@ ul.plain li:last-child { border-bottom: 0; }
 footer { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 /* «ثبّت» steps */
 .install-steps { margin: 0 0 14px; padding-inline-start: 20px; line-height: 1.8; }
+
+/* «hidden» يخفي العنصر فعلاً: .btn وغيره بيحطوا display بيغلب على الإخفاء الافتراضي للمتصفح */
+[hidden] {
+  display: none !important;
+}
