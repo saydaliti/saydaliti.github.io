@@ -6,7 +6,7 @@ import { APP_VERSION, REFRESH_MS } from "./config";
 import { pairCodeFromHash } from "./pairing";
 import { clearSession, loadSession } from "./store";
 import { brandBlock, clear, confirmAction, errorText, h, toast } from "./ui";
-import { installButton } from "./install";
+import { installButton, reloadButton } from "./install";
 import { claimCode, renderPair } from "./views/pair";
 import { renderDashboard } from "./views/dashboard";
 import { renderStock } from "./views/stock";
@@ -26,7 +26,7 @@ function showPair(presetCode?: string | null, error?: string | null): void {
   stopRefresh();
   clear(app);
   const body = h("main", {});
-  app.append(h("header", { class: "top" }, brandBlock("صيدليتي", "صاحب الصيدلية"), installButton()), body);
+  app.append(h("header", { class: "top" }, brandBlock("صيدليتي", "صاحب الصيدلية"), h("div", { class: "row nowrap" }, installButton(), reloadButton())), body);
   renderPair(body, { onLinked: showApp, presetCode, error });
 }
 
@@ -53,7 +53,7 @@ function showApp(): void {
     h("a", { href: `#${id}`, class: tab === id ? "active" : "", onclick: (e: Event) => { e.preventDefault(); tab = id; showApp(); } }, label);
   const refreshBtn = h("button", { class: "btn small", onclick: () => void refreshBranches(body, stamp) }, "تحديث");
   app.append(
-    h("header", { class: "top" }, brandBlock(session.pharmacyName || "صيدليتي", stamp), h("div", { class: "row nowrap" }, installButton(), tab === "branches" ? refreshBtn : null)),
+    h("header", { class: "top" }, brandBlock(session.pharmacyName || "صيدليتي", stamp), h("div", { class: "row nowrap" }, installButton(), tab === "branches" ? refreshBtn : null, reloadButton())),
     h("nav", { class: "tabs" }, tabLink("branches", "الفروع"), tabLink("stock", "أرصدة الأصناف")),
     body,
     h(
