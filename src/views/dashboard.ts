@@ -104,7 +104,7 @@ export async function renderDashboard(root: HTMLElement): Promise<boolean> {
   }
   const ov = ownerOverview(sum.value?.rows ?? [], Date.now(), localTodayKey());
   if (!ov.branches.length) {
-    root.append(h("div", { class: "card" }, h("p", { class: "muted" }, "لسه مفيش فرع رفع ملخص. الملخص بيتبعت مع المزامنة السحابية من الجهاز الرئيسي لكل فرع (كل 5 دقايق).")));
+    root.append(h("div", { class: "card" }, h("p", { class: "muted" }, "لسه مفيش فرع رفع ملخص.")));
     return true;
   }
   const t = ov.totals;
